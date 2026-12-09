@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft, ExternalLink, Gamepad2 } from "lucide-react";
 
 interface ChildProject {
@@ -58,14 +58,15 @@ interface ProjectsPageProps {
 
 export default function ProjectsPage({ onBack }: ProjectsPageProps) {
   return (
-    <div className="min-h-[calc(100vh-68px)] bg-obsidian-900 block-pattern">
+    <div className="min-h-[calc(100dvh-68px)] bg-obsidian-900 block-pattern">
       <div className="max-w-5xl mx-auto px-4 py-12">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
           <button
+            type="button"
             onClick={onBack}
             className="flex items-center gap-2 text-gray-500 hover:text-crown-gold transition-colors mb-10 font-code text-sm"
           >
@@ -92,23 +93,23 @@ export default function ProjectsPage({ onBack }: ProjectsPageProps) {
           </div>
 
           <div className="h-1 bg-linear-to-r from-crown-gold via-crown-amber to-transparent mb-10 mt-6" />
-        </motion.div>
+        </m.div>
 
         <div className="space-y-4">
           {PROJECTS.map((project, i) => {
             const children = project.children ?? [];
             return (
-              <motion.div
+              <m.div
                 key={project.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
               >
-                <motion.a
+                <m.a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-stretch gap-0 bg-obsidian-800 pixel-border-sm hover:shadow-lg transition-all group block overflow-hidden"
+                  className="flex items-stretch gap-0 bg-obsidian-800 pixel-border-sm hover:shadow-lg transition-shadow group block overflow-hidden"
                   whileHover={{
                     scale: 1.01,
                     boxShadow: `0 0 24px ${project.accentColor}33`,
@@ -116,7 +117,7 @@ export default function ProjectsPage({ onBack }: ProjectsPageProps) {
                   whileTap={{ scale: 0.99 }}
                 >
                   <div
-                    className="w-1 shrink-0 transition-all group-hover:w-1.5"
+                    className="w-1.5 shrink-0 origin-left scale-x-[0.667] transition-transform group-hover:scale-x-100"
                     style={{ background: project.accentColor }}
                   />
 
@@ -169,7 +170,7 @@ export default function ProjectsPage({ onBack }: ProjectsPageProps) {
                       </span>
                     </div>
                   </div>
-                </motion.a>
+                </m.a>
 
                 {children.length > 0 && (
                   <div className="ml-4 sm:ml-6">
@@ -191,7 +192,7 @@ export default function ProjectsPage({ onBack }: ProjectsPageProps) {
                             className="absolute left-0 top-1/2 h-1 w-5 sm:w-7 -translate-y-1/2"
                             style={{ background: project.accentColor }}
                           />
-                          <motion.a
+                          <m.a
                             href={child.url}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -229,18 +230,18 @@ export default function ProjectsPage({ onBack }: ProjectsPageProps) {
                               className="w-3.5 h-3.5 shrink-0 opacity-40 group-hover:opacity-100 transition-opacity"
                               style={{ color: project.accentColor }}
                             />
-                          </motion.a>
+                          </m.a>
                         </div>
                       );
                     })}
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
@@ -249,7 +250,7 @@ export default function ProjectsPage({ onBack }: ProjectsPageProps) {
           <p className="font-pixel text-xs text-gray-600 tracking-widest">
             MORE PROJECTS COMING SOON
           </p>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );

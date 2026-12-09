@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 type ParticleType = "chili" | "lime" | "salt";
 
@@ -33,12 +33,9 @@ export default function TajinRain() {
   const [particles] = useState(createParticles);
 
   return (
-    <div
-      className="pointer-events-none fixed inset-0 overflow-hidden"
-      style={{ height: "100vh" }}
-    >
+    <div className="pointer-events-none fixed inset-0 h-dvh overflow-hidden">
       {particles.map((particle) => (
-        <motion.div
+        <m.div
           key={particle.id}
           className={`absolute h-2 w-2 ${PARTICLE_COLORS[particle.type]} opacity-60`}
           style={{

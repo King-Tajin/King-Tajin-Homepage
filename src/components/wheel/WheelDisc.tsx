@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { Mod } from "@/lib/modrinth";
 
 interface WheelDiscProps {
@@ -44,7 +44,7 @@ export default function WheelDisc({
         className="absolute right-0 left-0 z-20 flex justify-center"
         style={{ top: "-24px" }}
       >
-        <motion.div
+        <m.div
           animate={isSpinning ? { y: [0, -5, 0] } : {}}
           transition={{ duration: 0.3, repeat: isSpinning ? Infinity : 0 }}
         >
@@ -57,10 +57,10 @@ export default function WheelDisc({
               filter: "drop-shadow(0 4px 8px rgba(255,215,0,0.5))",
             }}
           />
-        </motion.div>
+        </m.div>
       </div>
 
-      <motion.div
+      <m.div
         key={wheelKey}
         ref={wheelRef}
         className="relative h-72 w-72 md:h-96 md:w-96"
@@ -124,7 +124,7 @@ export default function WheelDisc({
             SPIN
           </text>
         </svg>
-      </motion.div>
+      </m.div>
 
       <div
         className="pointer-events-none absolute inset-0 rounded-full border-8 border-obsidian-800"

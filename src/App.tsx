@@ -10,7 +10,7 @@ const ProjectsPage = lazy(() => import("./components/ProjectsPage"));
 const PagesModal = lazy(() => import("./components/PagesModal"));
 
 const LoadingSpinner = () => (
-  <div className="min-h-screen bg-obsidian-900 flex items-center justify-center">
+  <div className="min-h-dvh bg-obsidian-900 flex items-center justify-center">
     <div className="font-pixel text-crown-gold text-xl">Loading...</div>
   </div>
 );
@@ -30,6 +30,10 @@ const getSentimentFromLocation = (): Sentiment | undefined => {
   return sentiment === "positive" || sentiment === "negative"
     ? sentiment
     : undefined;
+};
+
+const openStore = () => {
+  window.open(STORE_URL, "_blank", "noopener,noreferrer");
 };
 
 export default function App() {
@@ -79,10 +83,6 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  const openStore = () => {
-    window.open(STORE_URL, "_blank", "noopener,noreferrer");
-  };
-
   const goHome = () => navigateToPage("about");
   const closePages = () => setPagesOpen(false);
 
@@ -102,7 +102,7 @@ export default function App() {
 
   if (currentPage === "feedback") {
     return (
-      <div className="min-h-screen bg-obsidian-900 block-pattern overflow-x-hidden">
+      <div className="min-h-dvh bg-obsidian-900 block-pattern overflow-x-hidden">
         <Suspense fallback={<LoadingSpinner />}>
           <FeedbackForm sentiment={feedbackSentiment} onBack={goHome} />
         </Suspense>
@@ -112,7 +112,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-obsidian-900 block-pattern overflow-x-hidden">
+    <div className="min-h-dvh bg-obsidian-900 block-pattern overflow-x-hidden">
       <Suspense fallback={<LoadingSpinner />}>
         <Header onLogoClick={goHome} onPagesOpen={() => setPagesOpen(true)} />
         {currentPage === "wheel" && <ModWheel onBack={goHome} />}

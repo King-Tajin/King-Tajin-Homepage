@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Compass,
   X,
@@ -90,14 +90,14 @@ export default function PagesModal({
   };
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 bg-obsidian-900/90 backdrop-blur-xs flex items-start justify-center pt-[15vh]"
       onClick={onClose}
     >
-      <motion.div
+      <m.div
         role="dialog"
         aria-modal="true"
         aria-label="Browse pages"
@@ -135,7 +135,7 @@ export default function PagesModal({
             const Icon = entry.icon;
             const isCurrent = entry.page === currentPage;
             return (
-              <motion.button
+              <m.button
                 key={entry.id}
                 type="button"
                 onClick={() => handleSelect(entry)}
@@ -171,7 +171,7 @@ export default function PagesModal({
                 ) : (
                   <ArrowRight className="w-4 h-4 text-gray-500 group-hover:text-crown-gold transition-colors opacity-0 group-hover:opacity-100 shrink-0" />
                 )}
-              </motion.button>
+              </m.button>
             );
           })}
         </div>
@@ -191,7 +191,7 @@ export default function PagesModal({
             </kbd>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

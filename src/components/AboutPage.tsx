@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   ChevronRight,
   Disc3,
@@ -59,11 +59,11 @@ export default function AboutPage({
   const { stats, loading } = useProfileStats();
 
   return (
-    <div className="relative flex min-h-[calc(100vh-68px)] flex-col overflow-hidden">
+    <div className="relative flex min-h-[calc(100dvh-68px)] flex-col overflow-hidden">
       <TajinRain />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-16">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -79,13 +79,13 @@ export default function AboutPage({
                   className="float-animation h-20 w-20"
                 />
               </div>
-              <motion.div
+              <m.div
                 animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
                 transition={{ duration: 1, repeat: Infinity }}
                 className="absolute -top-3 -right-3 z-20"
               >
                 <Flame className="h-10 w-10 text-tajin-red" />
-              </motion.div>
+              </m.div>
               <div className="pixel-border-sm absolute -bottom-14 left-1/2 z-30 -translate-x-1/2 bg-obsidian-800 px-4 py-1 whitespace-nowrap">
                 <p className="font-pixel text-sm tracking-widest text-tajin-lime">
                   Game & Mod Developer
@@ -110,9 +110,9 @@ export default function AboutPage({
             If you have suggestions, encounter issues, or want to help improve
             these mods, please use the feedback form linked on this site.
           </p>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
@@ -145,15 +145,16 @@ export default function AboutPage({
               </p>
             </a>
           ))}
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1 }}
           className="mt-16 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
-          <motion.button
+          <m.button
+            type="button"
             onClick={onOpenWheel}
             className="group relative bg-crown-gold transition-colors hover:bg-crown-gold/90"
             style={{
@@ -169,18 +170,19 @@ export default function AboutPage({
             whileTap={{ scale: 0.98 }}
           >
             <span className="relative z-10 flex items-center justify-center gap-3 px-10 py-4 font-pixel text-xl tracking-wider text-obsidian-900">
-              <motion.div
+              <m.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
               >
                 <Disc3 className="h-6 w-6" />
-              </motion.div>
+              </m.div>
               SPIN THE MOD WHEEL
               <ChevronRight className="h-6 w-6 transition-transform group-hover:translate-x-2" />
             </span>
-          </motion.button>
+          </m.button>
 
-          <motion.button
+          <m.button
+            type="button"
             onClick={onOpenStore}
             className="group relative bg-tajin-red transition-colors hover:bg-tajin-red/90"
             style={{
@@ -200,10 +202,10 @@ export default function AboutPage({
               MERCH STORE
               <ChevronRight className="h-6 w-6 transition-transform group-hover:translate-x-2" />
             </span>
-          </motion.button>
-        </motion.div>
+          </m.button>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2 }}
@@ -235,15 +237,16 @@ export default function AboutPage({
               })}
             </div>
           )}
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.4 }}
           className="mt-12 flex justify-center"
         >
-          <motion.button
+          <m.button
+            type="button"
             onClick={onOpenProjects}
             className="group relative bg-obsidian-800 transition-colors hover:bg-obsidian-700"
             style={{
@@ -263,8 +266,8 @@ export default function AboutPage({
               OTHER PROJECTS
               <ChevronRight className="h-6 w-6 transition-transform group-hover:translate-x-2" />
             </span>
-          </motion.button>
-        </motion.div>
+          </m.button>
+        </m.div>
       </div>
 
       <footer className="relative z-10 border-t-4 border-obsidian-700 bg-obsidian-900/80 py-6">

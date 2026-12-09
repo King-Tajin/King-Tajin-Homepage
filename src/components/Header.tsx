@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Compass, Info } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { IS_MAC } from "@/lib/site";
@@ -28,7 +28,8 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-4 w-full">
-            <motion.button
+            <m.button
+              type="button"
               className="flex items-center gap-3 ml-16"
               whileHover={{ scale: 1.02 }}
               onClick={onLogoClick}
@@ -39,13 +40,14 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
                   King-Tajin
                 </h1>
               </div>
-            </motion.button>
+            </m.button>
           </div>
 
           <div className="flex items-center gap-2">
-            <motion.button
+            <m.button
+              type="button"
               onClick={onPagesOpen}
-              className="flex items-center gap-2 px-3 py-2 bg-obsidian-700 border-2 border-obsidian-500 hover:border-crown-gold text-gray-400 hover:text-crown-gold transition-all min-h-[44px] min-w-[44px] sm:w-auto md:w-64 lg:w-80"
+              className="flex items-center gap-2 px-3 py-2 bg-obsidian-700 border-2 border-obsidian-500 hover:border-crown-gold text-gray-400 hover:text-crown-gold transition-colors min-h-[44px] min-w-[44px] sm:w-auto md:w-64 lg:w-80"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               aria-label="Browse pages"
@@ -57,7 +59,7 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
               <kbd className="hidden lg:inline ml-auto px-2 py-0.5 bg-obsidian-900 text-xs font-code border border-obsidian-500">
                 {IS_MAC ? "⌘/" : "Ctrl+/"}
               </kbd>
-            </motion.button>
+            </m.button>
 
             <a
               href="https://github.com/King-Tajin"
@@ -67,23 +69,14 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
               aria-label="GitHub"
             >
               <span
-                className="block w-5 h-5 bg-current"
+                className="github-icon block w-5 h-5 bg-current"
                 aria-hidden="true"
-                style={{
-                  maskImage: "url(/images/icons/github.svg)",
-                  WebkitMaskImage: "url(/images/icons/github.svg)",
-                  maskSize: "contain",
-                  WebkitMaskSize: "contain",
-                  maskRepeat: "no-repeat",
-                  WebkitMaskRepeat: "no-repeat",
-                  maskPosition: "center",
-                  WebkitMaskPosition: "center",
-                }}
               />
             </a>
 
             <div ref={infoRef} className="relative">
               <button
+                type="button"
                 onClick={() => setInfoOpen((o) => !o)}
                 className={`p-2 hover:bg-obsidian-700 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center ${
                   infoOpen
@@ -98,7 +91,7 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
 
               <AnimatePresence>
                 {infoOpen && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: -6, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.97 }}
@@ -136,7 +129,7 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
                         Terms of Service
                       </a>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>

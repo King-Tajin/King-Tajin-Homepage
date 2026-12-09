@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ExternalLink, Loader2, RefreshCw } from "lucide-react";
 import BackButton from "@/components/wheel/BackButton";
-import PixelConfetti, {
-  createConfetti,
-  type ConfettiPiece,
-} from "@/components/wheel/PixelConfetti";
+import PixelConfetti from "@/components/wheel/PixelConfetti";
 import SpinButton from "@/components/wheel/SpinButton";
 import WheelDisc from "@/components/wheel/WheelDisc";
 import WheelToolbar from "@/components/wheel/WheelToolbar";
+import { createConfetti, type ConfettiPiece } from "@/lib/confetti";
 import { playWheelSound, type WheelSound } from "@/lib/wheelAudio";
 import {
   DEFAULT_USERNAME,
@@ -122,9 +120,13 @@ export default function ModWheel({ onBack }: ModWheelProps) {
       if (wheelRef.current) {
         const matrix = window.getComputedStyle(wheelRef.current).transform;
         if (matrix && matrix !== "none") {
-          const values = matrix.split("(")[1].split(")")[0].split(",");
-          const a = parseFloat(values[0]);
-          const b = parseFloat(values[1]);
+          const inner = matrix.slice(
+            matrix.indexOf("(") + 1,
+            matrix.lastIndexOf(")")
+          );
+          const [a = NaN, b = NaN] = inner
+            .split(",")
+            .map((value) => parseFloat(value));
           const currentRotation =
             ((((Math.atan2(b, a) * 180) / Math.PI) % 360) + 360) % 360;
           const section = Math.floor(currentRotation / TICK_INTERVAL_DEGREES);
@@ -172,7 +174,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
 
   if (loading) {
     return (
-      <div className="flex min-h-[calc(100vh-68px)] flex-col px-4 py-4">
+      <div className="flex min-h-[calc(100dvh-68px)] flex-col px-4 py-4">
         <div className="mb-6 flex items-center justify-between">
           <BackButton onBack={onBack} />
         </div>
@@ -190,7 +192,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-68px)] flex-col items-center px-4 py-4">
+    <div className="flex min-h-[calc(100dvh-68px)] flex-col items-center px-4 py-4">
       <PixelConfetti pieces={confetti} />
 
       <WheelToolbar
@@ -205,7 +207,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
 
       <AnimatePresence>
         {showUsernameInput && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -226,6 +228,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
                 }}
               />
               <button
+                type="button"
                 onClick={handleRefreshMods}
                 className="border-2 border-crown-gold bg-crown-gold/20 p-2 text-crown-gold transition-colors hover:bg-crown-gold/30"
                 aria-label="Refresh mods"
@@ -236,11 +239,11 @@ export default function ModWheel({ onBack }: ModWheelProps) {
             <p className="mt-2 font-code text-xs text-gray-500">
               Current: {currentUsername}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-8 text-center"
@@ -256,7 +259,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
             {error} - Using fallback mods
           </p>
         )}
-      </motion.div>
+      </m.div>
 
       <WheelDisc
         mods={mods}
@@ -275,7 +278,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
       />
 
       {selectedMod && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           className="pixel-border mt-8 w-full max-w-md bg-obsidian-800 p-6"
@@ -312,7 +315,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
 
       <div className="mx-auto mt-8 flex max-w-lg flex-wrap justify-center gap-2">

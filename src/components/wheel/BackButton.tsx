@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 
 interface BackButtonProps {
@@ -11,13 +11,14 @@ export default function BackButton({
   className = "",
 }: BackButtonProps) {
   return (
-    <motion.button
+    <m.button
+      type="button"
       onClick={onBack}
       className={`pixel-border-sm flex items-center gap-2 bg-obsidian-800 px-4 py-2 text-crown-gold transition-colors hover:bg-obsidian-700 ${className}`}
       whileHover={{ x: -4 }}
     >
       <ArrowLeft className="h-5 w-5" />
       <span className="font-pixel text-sm">BACK</span>
-    </motion.button>
+    </m.button>
   );
 }

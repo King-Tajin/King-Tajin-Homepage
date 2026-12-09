@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { RotateCw } from "lucide-react";
 
 interface SpinButtonProps {
@@ -13,7 +13,8 @@ export default function SpinButton({
   onSpin,
 }: SpinButtonProps) {
   return (
-    <motion.button
+    <m.button
+      type="button"
       onClick={onSpin}
       disabled={!canSpin}
       className={`relative mt-8 overflow-hidden ${canSpin ? "" : "cursor-not-allowed opacity-50"}`}
@@ -45,7 +46,7 @@ export default function SpinButton({
     >
       {isSpinning && (
         <>
-          <motion.div
+          <m.div
             className="absolute inset-0"
             style={{
               background:
@@ -54,7 +55,7 @@ export default function SpinButton({
             animate={{ x: ["-100%", "200%"] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
           />
-          <motion.div
+          <m.div
             className="absolute inset-0"
             animate={{ opacity: [0.3, 0.6, 0.3] }}
             transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
@@ -67,25 +68,25 @@ export default function SpinButton({
       )}
       <span className="relative z-10 flex items-center gap-3 px-12 py-4 font-pixel text-2xl tracking-wider text-white">
         {isSpinning && (
-          <motion.span
+          <m.span
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
             className="inline-block"
           >
             <RotateCw className="h-6 w-6" />
-          </motion.span>
+          </m.span>
         )}
         {isSpinning ? "SPINNING..." : "SPIN THE WHEEL"}
         {isSpinning && (
-          <motion.span
+          <m.span
             animate={{ rotate: -360 }}
             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
             className="inline-block"
           >
             <RotateCw className="h-6 w-6" />
-          </motion.span>
+          </m.span>
         )}
       </span>
-    </motion.button>
+    </m.button>
   );
 }

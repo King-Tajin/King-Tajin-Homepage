@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeftRight, Dices, Volume2, VolumeX } from "lucide-react";
 import BackButton from "@/components/wheel/BackButton";
 
@@ -32,7 +32,8 @@ export default function WheelToolbar({
 
       <div className="flex items-center gap-2">
         <div className="group relative">
-          <motion.button
+          <m.button
+            type="button"
             onClick={onToggleUsernameInput}
             className={`relative ${TOOLBAR_BUTTON_CLASS} ${
               showUsernameInput
@@ -53,7 +54,7 @@ export default function WheelToolbar({
           >
             <ArrowLeftRight className="h-5 w-5 shrink-0" />
             <span className="hidden font-pixel text-sm sm:inline">Author</span>
-            <motion.div
+            <m.div
               className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full border-2 border-obsidian-800 bg-crown-gold"
               animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
               transition={{
@@ -62,7 +63,7 @@ export default function WheelToolbar({
                 ease: "easeInOut",
               }}
             />
-          </motion.button>
+          </m.button>
           {!showUsernameInput && (
             <div className={TOOLTIP_CLASS}>
               <p className="font-pixel text-sm text-white">Change Author</p>
@@ -74,7 +75,8 @@ export default function WheelToolbar({
         </div>
 
         <div className="group relative">
-          <motion.button
+          <m.button
+            type="button"
             onClick={onRandom}
             disabled={isLoadingRandom}
             className={`${TOOLBAR_BUTTON_CLASS} text-gray-400 hover:text-tajin-lime disabled:cursor-not-allowed disabled:opacity-50`}
@@ -83,17 +85,17 @@ export default function WheelToolbar({
             whileTap={{ scale: 0.95 }}
           >
             {isLoadingRandom ? (
-              <motion.div
+              <m.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
               >
                 <Dices className="h-5 w-5 shrink-0 text-tajin-lime" />
-              </motion.div>
+              </m.div>
             ) : (
               <Dices className="h-5 w-5 shrink-0" />
             )}
             <span className="hidden font-pixel text-sm sm:inline">Random</span>
-          </motion.button>
+          </m.button>
           <div className={TOOLTIP_CLASS}>
             <p className="font-pixel text-sm text-white">Random Author</p>
             <p className="mt-1 font-code text-xs text-gray-400">
@@ -104,6 +106,7 @@ export default function WheelToolbar({
 
         <div className="group relative">
           <button
+            type="button"
             onClick={onToggleSound}
             className={`${TOOLBAR_BUTTON_CLASS} text-gray-400 hover:text-tajin-red`}
             aria-label={soundEnabled ? "Mute sound" : "Enable sound"}

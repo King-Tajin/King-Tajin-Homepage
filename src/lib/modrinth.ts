@@ -109,7 +109,8 @@ export const findRandomAuthor = async (
     `${API}/projects_random?count=${RANDOM_PROJECT_COUNT}`,
     noCache
   );
-  const shuffled = [...projects].sort(() => Math.random() - 0.5);
+  const shuffled = projects.toSorted(() => Math.random() - 0.5);
+  const recent = new Set(recentAuthors);
 
   let chosen: string | null = null;
   for (const project of shuffled) {
@@ -123,7 +124,7 @@ export const findRandomAuthor = async (
     const username = owner?.user?.username;
     if (!username || username === currentUsername) continue;
     chosen = username;
-    if (!recentAuthors.includes(username)) break;
+    if (!recent.has(username)) break;
   }
 
   if (!chosen) throw new Error("No owner found");

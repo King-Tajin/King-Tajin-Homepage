@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Send,
   CheckCircle,
@@ -113,20 +113,20 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
 
   if (status === "success") {
     return (
-      <div className="min-h-screen bg-obsidian-900 block-pattern flex items-center justify-center p-4">
-        <motion.div
+      <div className="min-h-dvh bg-obsidian-900 block-pattern flex items-center justify-center p-4">
+        <m.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           className="max-w-md w-full"
         >
           <div className="bg-obsidian-800 border-4 border-tajin-lime p-8 text-center">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
+            <m.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
             >
               <CheckCircle className="w-16 h-16 text-tajin-lime mx-auto mb-4" />
-            </motion.div>
+            </m.div>
             <h2 className="font-royal text-2xl text-crown-gold mb-2">
               Feedback Received!
             </h2>
@@ -134,14 +134,14 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
               Thank you for helping make King Tajin better!
             </p>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-obsidian-900 block-pattern flex items-center justify-center p-4">
-      <motion.div
+    <div className="min-h-dvh bg-obsidian-900 block-pattern flex items-center justify-center p-4">
+      <m.div
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         className="max-w-2xl w-full"
@@ -166,21 +166,30 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
 
           <div className="space-y-6">
             <div>
-              <label className="block font-pixel text-sm text-crown-amber mb-3">
+              <p
+                id="feedback-type-label"
+                className="font-pixel text-sm text-crown-amber mb-3"
+              >
                 FEEDBACK TYPE *
-              </label>
-              <div className="grid grid-cols-2 gap-4">
+              </p>
+              <div
+                role="radiogroup"
+                aria-labelledby="feedback-type-label"
+                className="grid grid-cols-2 gap-4"
+              >
                 {SENTIMENTS.map(
                   ({ value, label, Icon, activeBox, activeText }) => {
                     const isActive = formData.sentiment === value;
                     return (
-                      <motion.button
+                      <m.button
                         key={value}
                         type="button"
+                        role="radio"
+                        aria-checked={isActive}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => updateField("sentiment", value)}
-                        className={`p-4 border-2 transition-all ${
+                        className={`p-4 border-2 transition-colors ${
                           isActive
                             ? activeBox
                             : "bg-obsidian-700 border-obsidian-500 hover:border-crown-gold"
@@ -198,7 +207,7 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
                         >
                           {label}
                         </span>
-                      </motion.button>
+                      </m.button>
                     );
                   }
                 )}
@@ -269,7 +278,7 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
             </div>
 
             {status === "error" && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="p-4 bg-tajin-red/10 border-l-4 border-tajin-red flex items-start gap-3"
@@ -278,16 +287,16 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
                 <p className="font-code text-sm text-gray-300">
                   {errorMessage}
                 </p>
-              </motion.div>
+              </m.div>
             )}
 
-            <motion.button
+            <m.button
               type="button"
               disabled={isSubmitting}
               onClick={handleSubmit}
               whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
               whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-              className={`w-full py-4 font-pixel text-lg flex items-center justify-center gap-3 transition-all ${
+              className={`w-full py-4 font-pixel text-lg flex items-center justify-center gap-3 transition-colors ${
                 isSubmitting
                   ? "bg-obsidian-600 border-obsidian-500 text-gray-500 cursor-not-allowed"
                   : "bg-crown-gold border-crown-amber text-obsidian-900 hover:bg-crown-amber border-2"
@@ -295,7 +304,7 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
             >
               {isSubmitting ? (
                 <>
-                  <motion.div
+                  <m.div
                     animate={{ rotate: 360 }}
                     transition={{
                       duration: 1,
@@ -304,7 +313,7 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
                     }}
                   >
                     <Send className="w-5 h-5" />
-                  </motion.div>
+                  </m.div>
                   SENDING...
                 </>
               ) : (
@@ -313,7 +322,7 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
                   SEND FEEDBACK
                 </>
               )}
-            </motion.button>
+            </m.button>
           </div>
 
           <div className="mt-8 pt-6 border-t-2 border-obsidian-700">
@@ -322,7 +331,7 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
             </p>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

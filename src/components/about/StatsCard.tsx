@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import type { PlatformConfig, PlatformStats } from "@/lib/profileStats";
 
@@ -17,8 +17,8 @@ export default function StatsCard({ platform, stats }: StatsCardProps) {
   const { accentTextClass } = platform;
 
   return (
-    <motion.div
-      className={`pixel-border-sm bg-obsidian-800 p-8 transition-all hover:shadow-lg ${platform.cardClass}`}
+    <m.div
+      className={`pixel-border-sm bg-obsidian-800 p-8 transition-shadow hover:shadow-lg ${platform.cardClass}`}
       whileHover={{ scale: 1.02 }}
     >
       <a
@@ -40,7 +40,7 @@ export default function StatsCard({ platform, stats }: StatsCardProps) {
           </h3>
         </div>
         <ExternalLink
-          className={`h-5 w-5 ${accentTextClass} opacity-70 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100`}
+          className={`h-5 w-5 ${accentTextClass} opacity-70 transition-[translate,opacity] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100`}
         />
       </a>
 
@@ -57,6 +57,8 @@ export default function StatsCard({ platform, stats }: StatsCardProps) {
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            aria-controls={`${platform.id}-mod-list`}
             className="flex w-full cursor-pointer items-center justify-between"
           >
             <span className="font-pixel text-base text-gray-400">
@@ -67,49 +69,48 @@ export default function StatsCard({ platform, stats }: StatsCardProps) {
                 {formatNumber(stats.downloads)}
               </span>
               {stats.mods.length > 0 && (
-                <motion.div
+                <m.div
                   animate={{ rotate: expanded ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
                   <ChevronDown className={`h-5 w-5 ${accentTextClass}`} />
-                </motion.div>
+                </m.div>
               )}
             </div>
           </button>
 
-          <AnimatePresence initial={false}>
-            {expanded && (
-              <motion.div
-                key={`${platform.id}-mod-list`}
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="overflow-hidden"
-              >
-                <div className="pixel-border-sm mt-3 space-y-1 bg-obsidian-900/60 p-3">
-                  {stats.mods.map((mod) => (
-                    <a
-                      key={mod.name}
-                      href={mod.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/mod flex items-center justify-between px-2 py-1.5 transition-colors hover:bg-obsidian-700/50"
+          <div
+            id={`${platform.id}-mod-list`}
+            inert={!expanded}
+            className={`grid transition-[grid-template-rows,opacity] duration-250 ease-in-out ${
+              expanded
+                ? "grid-rows-[1fr] opacity-100"
+                : "grid-rows-[0fr] opacity-0"
+            }`}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div className="pixel-border-sm mt-3 space-y-1 bg-obsidian-900/60 p-3">
+                {stats.mods.map((mod) => (
+                  <a
+                    key={mod.name}
+                    href={mod.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/mod flex items-center justify-between px-2 py-1.5 transition-colors hover:bg-obsidian-700/50"
+                  >
+                    <span className="mr-4 truncate font-code text-sm text-gray-400 transition-colors group-hover/mod:text-white">
+                      {mod.name}
+                    </span>
+                    <span
+                      className={`font-pixel text-sm whitespace-nowrap ${accentTextClass}`}
                     >
-                      <span className="mr-4 truncate font-code text-sm text-gray-400 transition-colors group-hover/mod:text-white">
-                        {mod.name}
-                      </span>
-                      <span
-                        className={`font-pixel text-sm whitespace-nowrap ${accentTextClass}`}
-                      >
-                        {formatNumber(mod.downloads)}
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                      {formatNumber(mod.downloads)}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         <Divider />
@@ -122,6 +123,6 @@ export default function StatsCard({ platform, stats }: StatsCardProps) {
           </span>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

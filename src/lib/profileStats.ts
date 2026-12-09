@@ -103,6 +103,19 @@ const fetchPlatformStats = async (
   };
 };
 
+const statsRequests = new Map<PlatformId, Promise<PlatformStats>>();
+
+const loadPlatformStats = (
+  platform: PlatformConfig
+): Promise<PlatformStats> => {
+  const cached = statsRequests.get(platform.id);
+  if (cached) return cached;
+  const request = fetchPlatformStats(platform);
+  statsRequests.set(platform.id, request);
+  request.catch(() => statsRequests.delete(platform.id));
+  return request;
+};
+
 export function useProfileStats() {
   const [stats, setStats] = useState<
     Partial<Record<PlatformId, PlatformStats>>
@@ -110,21 +123,28 @@ export function useProfileStats() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
+
     const load = async () => {
       await Promise.all(
         PLATFORMS.map(async (platform) => {
           try {
-            const result = await fetchPlatformStats(platform);
-            setStats((prev) => ({ ...prev, [platform.id]: result }));
+            const result = await loadPlatformStats(platform);
+            if (active) {
+              setStats((prev) => ({ ...prev, [platform.id]: result }));
+            }
           } catch (error) {
             console.error(`Error fetching ${platform.label} data:`, error);
           }
         })
       );
-      setLoading(false);
+      if (active) setLoading(false);
     };
 
     void load();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return { stats, loading };

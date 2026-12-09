@@ -64,6 +64,11 @@ body {
     inset -3px -3px 0 0 rgba(0, 0, 0, 0.3),
     inset 3px 3px 0 0 rgba(255, 255, 255, 0.1);
 }
+.github-icon {
+  -webkit-mask: url(/images/icons/github.svg) center / contain no-repeat;
+  mask: url(/images/icons/github.svg) center / contain no-repeat;
+}
+
 .crown-glow {
   text-shadow:
     0 0 10px #ffd700,
