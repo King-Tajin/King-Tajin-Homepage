@@ -7,7 +7,6 @@ import {
   Loader2,
   ShoppingBag,
 } from "lucide-react";
-import KingTajinIcon from "@/assets/icons/king-tajin.svg?react";
 import OrbitingLogos from "@/components/about/OrbitingLogos";
 import StatsCard from "@/components/about/StatsCard";
 import TajinRain from "@/components/about/TajinRain";
@@ -74,7 +73,11 @@ export default function AboutPage({
             <div className="relative h-32 w-32">
               <OrbitingLogos />
               <div className="pixel-border-thick absolute top-1/2 left-1/2 z-10 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-obsidian-700">
-                <KingTajinIcon className="float-animation h-20 w-20 text-crown-gold" />
+                <img
+                  src="/images/icons/king-tajin.svg"
+                  alt=""
+                  className="float-animation h-20 w-20"
+                />
               </div>
               <motion.div
                 animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}

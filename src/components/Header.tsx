@@ -1,8 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Compass, Flame, Info } from "lucide-react";
-import GithubIcon from "@/components/GithubIcon";
+import { Compass, Info } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import KingTajinIcon from "@/assets/icons/king-tajin.svg?react";
 import { IS_MAC } from "@/lib/site";
 
 interface HeaderProps {
@@ -35,12 +33,7 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
               whileHover={{ scale: 1.02 }}
               onClick={onLogoClick}
             >
-              <div className="relative">
-                <div className="w-10 h-10 bg-obsidian-700 border-2 border-crown-gold flex items-center justify-center">
-                  <KingTajinIcon className="w-6 h-6 text-crown-gold float-animation" />
-                </div>
-                <Flame className="absolute -top-1 -right-1 w-4 h-4 text-tajin-red" />
-              </div>
+              <img src="/images/icons/crown.svg" alt="" className="w-10 h-10" />
               <div>
                 <h1 className="font-royal text-xl font-bold text-crown-gold crown-glow tracking-wider">
                   King-Tajin
@@ -73,7 +66,20 @@ export default function Header({ onLogoClick, onPagesOpen }: HeaderProps) {
               className="p-2 hover:bg-obsidian-700 text-gray-400 hover:text-crown-gold transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
               aria-label="GitHub"
             >
-              <GithubIcon className="w-5 h-5" />
+              <span
+                className="block w-5 h-5 bg-current"
+                aria-hidden="true"
+                style={{
+                  maskImage: "url(/images/icons/github.svg)",
+                  WebkitMaskImage: "url(/images/icons/github.svg)",
+                  maskSize: "contain",
+                  WebkitMaskSize: "contain",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskPosition: "center",
+                  WebkitMaskPosition: "center",
+                }}
+              />
             </a>
 
             <div ref={infoRef} className="relative">

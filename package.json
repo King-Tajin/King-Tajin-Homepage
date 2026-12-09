@@ -61,7 +61,7 @@
     "build": "vite build",
     "dev": "vite",
     "doctor:report": "node scripts/doctor-report.mjs",
-    "format": "svgo -f src -r && svgo -f public -r --exclude \"^yellow-skipper[.]svg$\" && prettier --write \"src/**/*.{ts,tsx,js,jsx,css,md}\" \"functions/**/*.js\" \"*.{html,json,js,cjs,md}\" \"scripts/**/*.mjs\" \"public/**/*.{html,json}\"",
+    "format": "svgo -r && svgo -f public -r --exclude \"^yellow-skipper[.]svg$\" && prettier --write \"src/**/*.{ts,tsx,js,jsx,css,md}\" \"functions/**/*.js\" \"*.{html,json,js,cjs,md}\" \"scripts/**/*.mjs\" \"public/**/*.{html,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,css,md}\" \"functions/**/*.js\" \"*.{html,json,js,cjs,md}\" \"scripts/**/*.mjs\" \"public/**/*.{html,json}\"",
     "largest-files": "node scripts/largest-files.mjs",
     "lint": "eslint . --cache --cache-location .eslintcache --cache-strategy content",

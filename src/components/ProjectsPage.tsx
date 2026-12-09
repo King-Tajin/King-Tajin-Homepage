@@ -26,7 +26,7 @@ const PROJECTS: Project[] = [
     title: "Vagudle",
     description:
       "A Wordle-inspired word-guessing game with manual cell painting, variable word lengths, hard mode, and auto-assist tools.",
-    image: "/images/projects/vagudle.svg",
+    image: "/images/icons/vagudle.svg",
     url: "https://vagudle.king-tajin.dev",
     accentColor: "#22C55E",
     tag: "WORD GAME",
@@ -45,7 +45,7 @@ const PROJECTS: Project[] = [
     title: "Drumsync Studio",
     description:
       "A simple MIDI-to-drum light mapper. Intended for personal use only.",
-    image: "/images/projects/drumsync.svg",
+    image: "/images/icons/drumsync.svg",
     url: "https://drums.king-tajin.dev",
     accentColor: "#FFB13D",
     tag: "MIDI EDITOR",

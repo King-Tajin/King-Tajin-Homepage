@@ -97,15 +97,18 @@ export default function FeedbackForm({ sentiment, onBack }: FeedbackFormProps) {
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to submit feedback");
+      if (response.ok) {
+        setStatus("success");
+        return;
       }
-
-      setStatus("success");
     } catch {
       setStatus("error");
       setErrorMessage("Failed to send feedback. Please try again.");
+      return;
     }
+
+    setStatus("error");
+    setErrorMessage("Failed to send feedback. Please try again.");
   };
 
   if (status === "success") {
