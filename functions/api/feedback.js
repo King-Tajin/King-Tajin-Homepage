@@ -74,7 +74,8 @@ export async function onRequestPost(context) {
       const dateKey = new Date().toISOString().split("T")[0];
       const indexKey = `index:${dateKey}`;
 
-      const existingIndexStr = await context.env.FEEDBACK_AND_STATS_KV.get(indexKey);
+      const existingIndexStr =
+        await context.env.FEEDBACK_AND_STATS_KV.get(indexKey);
       const existingIndex = existingIndexStr
         ? JSON.parse(existingIndexStr)
         : [];
@@ -154,7 +155,8 @@ export async function onRequestGet(context) {
     }
 
     if (stats === "curseforge") {
-      const statsStr = await context.env.FEEDBACK_AND_STATS_KV.get("curseforge_stats");
+      const statsStr =
+        await context.env.FEEDBACK_AND_STATS_KV.get("curseforge_stats");
       if (!statsStr) {
         return new Response(JSON.stringify({ error: "Stats not found" }), {
           status: 404,
@@ -174,7 +176,8 @@ export async function onRequestGet(context) {
     }
 
     if (stats === "modrinth") {
-      const statsStr = await context.env.FEEDBACK_AND_STATS_KV.get("modrinth_stats");
+      const statsStr =
+        await context.env.FEEDBACK_AND_STATS_KV.get("modrinth_stats");
       if (!statsStr) {
         return new Response(JSON.stringify({ error: "Stats not found" }), {
           status: 404,

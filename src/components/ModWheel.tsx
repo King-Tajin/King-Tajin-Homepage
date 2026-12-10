@@ -8,6 +8,8 @@ import WheelDisc from "@/components/wheel/WheelDisc";
 import WheelToolbar from "@/components/wheel/WheelToolbar";
 import { createConfetti, type ConfettiPiece } from "@/lib/confetti";
 import { playWheelSound, type WheelSound } from "@/lib/wheelAudio";
+import { DEFAULT_GAME, getGame, type GameId } from "@/lib/games";
+import { loadThunderstoreMods } from "@/lib/thunderstore";
 import {
   DEFAULT_USERNAME,
   findRandomAuthor,
@@ -39,14 +41,18 @@ export default function ModWheel({ onBack }: ModWheelProps) {
   const [currentUsername, setCurrentUsername] = useState(DEFAULT_USERNAME);
   const [isLoadingRandom, setIsLoadingRandom] = useState(false);
   const [wheelKey, setWheelKey] = useState(0);
+  const [game, setGame] = useState<GameId>(DEFAULT_GAME);
   const wheelRef = useRef<HTMLDivElement>(null);
   const lastSegmentRef = useRef(-1);
   const soundEnabledRef = useRef(soundEnabled);
   const recentAuthorsRef = useRef<string[]>([]);
   const confettiTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const requestIdRef = useRef(0);
 
   const segmentAngle = mods.length > 0 ? 360 / mods.length : 0;
   const canSpin = !isSpinning && mods.length > 0;
+  const currentGame = getGame(game);
+  const isMinecraft = game === "minecraft";
 
   const playSound = useCallback((type: WheelSound) => {
     if (soundEnabledRef.current) playWheelSound(type);
@@ -56,25 +62,54 @@ export default function ModWheel({ onBack }: ModWheelProps) {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
 
-  const applyLoadResult = useCallback((result: ModLoadResult) => {
-    setMods(result.mods);
-    setError(result.error);
-    if (result.username) {
-      setRotation(0);
-      setWheelKey((key) => key + 1);
-      setCurrentUsername(result.username);
-    }
-    setLoading(false);
-  }, []);
+  const applyLoadResult = useCallback(
+    (result: ModLoadResult, resetWheel = Boolean(result.username)) => {
+      setMods(result.mods);
+      setError(result.error);
+      if (resetWheel) {
+        setRotation(0);
+        setWheelKey((key) => key + 1);
+      }
+      if (result.username) setCurrentUsername(result.username);
+      setLoading(false);
+    },
+    []
+  );
 
   const fetchMods = useCallback(
     async (username: string) => {
+      const requestId = ++requestIdRef.current;
       setLoading(true);
       setError(null);
-      applyLoadResult(await loadUserMods(username));
+      const result = await loadUserMods(username);
+      if (requestId !== requestIdRef.current) return;
+      applyLoadResult(result);
     },
     [applyLoadResult]
   );
+
+  const fetchThunderstoreMods = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
+    setLoading(true);
+    setError(null);
+    const result = await loadThunderstoreMods();
+    if (requestId !== requestIdRef.current) return;
+    applyLoadResult(result, true);
+  }, [applyLoadResult]);
+
+  const handleSelectGame = (next: GameId) => {
+    if (next === game || isSpinning) return;
+    setGame(next);
+    setSelectedMod(null);
+    clearTimeout(confettiTimeoutRef.current);
+    setConfetti([]);
+    setShowUsernameInput(false);
+    if (next === "minecraft") {
+      void fetchMods(currentUsername);
+    } else {
+      void fetchThunderstoreMods();
+    }
+  };
 
   const fetchRandomAuthor = async () => {
     setIsLoadingRandom(true);
@@ -99,7 +134,10 @@ export default function ModWheel({ onBack }: ModWheelProps) {
   };
 
   useEffect(() => {
-    void loadUserMods(DEFAULT_USERNAME).then(applyLoadResult);
+    const requestId = ++requestIdRef.current;
+    void loadUserMods(DEFAULT_USERNAME).then((result) => {
+      if (requestId === requestIdRef.current) applyLoadResult(result);
+    });
   }, [applyLoadResult]);
 
   useEffect(() => () => clearTimeout(confettiTimeoutRef.current), []);
@@ -184,7 +222,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
             LOADING MODS...
           </h2>
           <p className="mt-2 font-code text-sm text-gray-400">
-            Fetching from Modrinth & calculating colors
+            Fetching from {currentGame.source} & calculating colors
           </p>
         </div>
       </div>
@@ -197,6 +235,10 @@ export default function ModWheel({ onBack }: ModWheelProps) {
 
       <WheelToolbar
         onBack={onBack}
+        showAuthorControls={isMinecraft}
+        game={game}
+        onSelectGame={handleSelectGame}
+        gameSelectDisabled={isSpinning}
         showUsernameInput={showUsernameInput}
         onToggleUsernameInput={() => setShowUsernameInput(!showUsernameInput)}
         onRandom={() => void fetchRandomAuthor()}
@@ -206,7 +248,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
       />
 
       <AnimatePresence>
-        {showUsernameInput && (
+        {isMinecraft && showUsernameInput && (
           <m.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -252,7 +294,9 @@ export default function ModWheel({ onBack }: ModWheelProps) {
           MOD WHEEL
         </h1>
         <p className="font-code text-gray-400">
-          Spin to discover a random mod by {currentUsername}
+          {isMinecraft
+            ? `Spin to discover a random mod by ${currentUsername}`
+            : `Spin to discover a random ${currentGame.label} mod`}
         </p>
         {error && (
           <p className="mt-2 font-code text-xs text-tajin-red">
@@ -339,7 +383,7 @@ export default function ModWheel({ onBack }: ModWheelProps) {
       </div>
 
       <p className="mt-6 text-center font-pixel text-xs text-gray-500">
-        {mods.length} MODS LOADED FROM MODRINTH
+        {mods.length} MODS LOADED FROM {currentGame.source.toUpperCase()}
       </p>
     </div>
   );
