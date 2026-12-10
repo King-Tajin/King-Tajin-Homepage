@@ -46,7 +46,7 @@ export const PLATFORMS: PlatformConfig[] = [
     id: "modrinth",
     label: "Modrinth",
     icon: "/images/icons/modrinth.svg",
-    endpoint: "/api/feedback?stats=modrinth",
+    endpoint: "/api/stats?stats=modrinth",
     defaultUsername: "King_Tajin",
     secondaryLabel: "FOLLOWERS",
     profileUrl: (_data, username) => `https://modrinth.com/user/${username}`,
@@ -59,11 +59,11 @@ export const PLATFORMS: PlatformConfig[] = [
     id: "curseforge",
     label: "CurseForge",
     icon: "/images/icons/curseforge_icon.svg",
-    endpoint: "/api/feedback?stats=curseforge",
+    endpoint: "/api/stats?stats=curseforge",
     defaultUsername: "king_tajin",
     secondaryLabel: "FOLLOWERS",
     profileUrl: (_data, username) =>
-      `https://www.curseforge.com/members/${username}/projects`,
+        `https://www.curseforge.com/members/${username}/projects`,
     secondaryValue: (data) => data.followers || 0,
     cardClass: "hover:shadow-tajin-red/20",
     iconBoxClass: "bg-tajin-red/20",
@@ -77,8 +77,8 @@ export const PLATFORMS: PlatformConfig[] = [
     defaultUsername: "Yellow_Skipper_Games",
     secondaryLabel: "LIKES",
     profileUrl: (data, username) =>
-      data.profile_url ||
-      `https://thunderstore.io/c/slots-and-daggers/p/${username}/`,
+        data.profile_url ||
+        `https://thunderstore.io/c/slots-and-daggers/p/${username}/`,
     secondaryValue: (data) => data.likes || 0,
     cardClass: "hover:shadow-[#23FFB0]/20 md:col-span-2 lg:col-span-1",
     iconBoxClass: "bg-[#23FFB0]/20",
@@ -87,7 +87,7 @@ export const PLATFORMS: PlatformConfig[] = [
 ];
 
 const fetchPlatformStats = async (
-  platform: PlatformConfig
+    platform: PlatformConfig
 ): Promise<PlatformStats> => {
   const response = await fetch(platform.endpoint);
   if (!response.ok) throw new Error(`Failed to fetch ${platform.label} stats`);
@@ -106,7 +106,7 @@ const fetchPlatformStats = async (
 const statsRequests = new Map<PlatformId, Promise<PlatformStats>>();
 
 const loadPlatformStats = (
-  platform: PlatformConfig
+    platform: PlatformConfig
 ): Promise<PlatformStats> => {
   const cached = statsRequests.get(platform.id);
   if (cached) return cached;
@@ -118,7 +118,7 @@ const loadPlatformStats = (
 
 export function useProfileStats() {
   const [stats, setStats] = useState<
-    Partial<Record<PlatformId, PlatformStats>>
+      Partial<Record<PlatformId, PlatformStats>>
   >({});
   const [loading, setLoading] = useState(true);
 
@@ -127,16 +127,16 @@ export function useProfileStats() {
 
     const load = async () => {
       await Promise.all(
-        PLATFORMS.map(async (platform) => {
-          try {
-            const result = await loadPlatformStats(platform);
-            if (active) {
-              setStats((prev) => ({ ...prev, [platform.id]: result }));
+          PLATFORMS.map(async (platform) => {
+            try {
+              const result = await loadPlatformStats(platform);
+              if (active) {
+                setStats((prev) => ({ ...prev, [platform.id]: result }));
+              }
+            } catch (error) {
+              console.error(`Error fetching ${platform.label} data:`, error);
             }
-          } catch (error) {
-            console.error(`Error fetching ${platform.label} data:`, error);
-          }
-        })
+          })
       );
       if (active) setLoading(false);
     };
