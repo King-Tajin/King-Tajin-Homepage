@@ -39,7 +39,10 @@ export async function onRequestGet(context) {
     return jsonResponse(JSON.parse(statsStr));
   } catch (error) {
     console.error("Error retrieving data:", error);
-    return jsonResponse({ error: "Error retrieving data: " + error.message }, 500);
+    return jsonResponse(
+      { error: "Error retrieving data: " + error.message },
+      500
+    );
   }
 }
 

@@ -8,6 +8,8 @@ const LOGOS = [
   { name: "Java", url: "/images/icons/java-original.svg" },
   { name: "C#", url: "/images/icons/csharp.svg" },
   { name: "Thunderstore", url: "/images/icons/thunderstore.svg" },
+  { name: "BepInEx", url: "/images/icons/BepInEx.svg" },
+  { name: "Slots & Daggers", url: "/images/icons/S&D.png" },
 ];
 
 const ORBIT_RADIUS = 145;

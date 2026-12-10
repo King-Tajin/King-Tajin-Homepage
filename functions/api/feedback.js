@@ -6,39 +6,39 @@ export async function onRequestPost(context) {
     const feedbackData = await context.request.json();
 
     if (
-        !feedbackData.sentiment ||
-        !feedbackData.category ||
-        !feedbackData.message
+      !feedbackData.sentiment ||
+      !feedbackData.category ||
+      !feedbackData.message
     ) {
       return new Response(
-          JSON.stringify({
-            success: false,
-            error: "Missing required fields",
-          }),
-          {
-            status: 400,
-            headers: { "Content-Type": "application/json" },
-          }
+        JSON.stringify({
+          success: false,
+          error: "Missing required fields",
+        }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        }
       );
     }
 
     if (feedbackData.email && feedbackData.email.length > 254) {
       return new Response(
-          JSON.stringify({
-            success: false,
-            error: "Email exceeds maximum length",
-          }),
-          { status: 400, headers: { "Content-Type": "application/json" } }
+        JSON.stringify({
+          success: false,
+          error: "Email exceeds maximum length",
+        }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
 
     if (feedbackData.message.length > 15000) {
       return new Response(
-          JSON.stringify({
-            success: false,
-            error: "Message exceeds maximum length",
-          }),
-          { status: 400, headers: { "Content-Type": "application/json" } }
+        JSON.stringify({
+          success: false,
+          error: "Message exceeds maximum length",
+        }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
 
@@ -59,71 +59,72 @@ export async function onRequestPost(context) {
 
     if (context.env.FEEDBACK_AND_STATS_KV) {
       await context.env.FEEDBACK_AND_STATS_KV.put(
-          feedbackId,
-          JSON.stringify(feedbackRecord),
-          {
-            metadata: {
-              sentiment: feedbackData.sentiment,
-              category: feedbackData.category,
-              timestamp: feedbackRecord.submittedAt,
-              completed: false,
-            },
-          }
+        feedbackId,
+        JSON.stringify(feedbackRecord),
+        {
+          metadata: {
+            sentiment: feedbackData.sentiment,
+            category: feedbackData.category,
+            timestamp: feedbackRecord.submittedAt,
+            completed: false,
+          },
+        }
       );
 
       const dateKey = new Date().toISOString().split("T")[0];
       const indexKey = `index:${dateKey}`;
 
-      const existingIndexStr = await context.env.FEEDBACK_AND_STATS_KV.get(indexKey);
+      const existingIndexStr =
+        await context.env.FEEDBACK_AND_STATS_KV.get(indexKey);
       const existingIndex = existingIndexStr
-          ? JSON.parse(existingIndexStr)
-          : [];
+        ? JSON.parse(existingIndexStr)
+        : [];
       existingIndex.push(feedbackId);
 
       await context.env.FEEDBACK_AND_STATS_KV.put(
-          indexKey,
-          JSON.stringify(existingIndex)
+        indexKey,
+        JSON.stringify(existingIndex)
       );
     } else {
       return new Response(
-          JSON.stringify({
-            success: false,
-            error:
-                "Storage not configured. Please bind FEEDBACK_AND_STATS_KV in Cloudflare settings.",
-          }),
-          {
-            status: 500,
-            headers: { "Content-Type": "application/json" },
-          }
-      );
-    }
-
-    return new Response(
-        JSON.stringify({
-          success: true,
-          message: "Feedback received successfully",
-          id: feedbackId,
-        }),
-        {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "*",
-          },
-        }
-    );
-  } catch (error) {
-    console.error("Feedback error:", error);
-
-    return new Response(
         JSON.stringify({
           success: false,
-          error: "Failed to process feedback: " + error.message,
+          error:
+            "Storage not configured. Please bind FEEDBACK_AND_STATS_KV in Cloudflare settings.",
         }),
         {
           status: 500,
           headers: { "Content-Type": "application/json" },
         }
+      );
+    }
+
+    return new Response(
+      JSON.stringify({
+        success: true,
+        message: "Feedback received successfully",
+        id: feedbackId,
+      }),
+      {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*",
+        },
+      }
+    );
+  } catch (error) {
+    console.error("Feedback error:", error);
+
+    return new Response(
+      JSON.stringify({
+        success: false,
+        error: "Failed to process feedback: " + error.message,
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
     );
   }
 }
