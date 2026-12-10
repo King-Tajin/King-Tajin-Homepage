@@ -1,0 +1,31 @@
+{
+  "name": "King Tajin Wiki",
+  "short_name": "King Tajin",
+  "description": "Developer docs from the minecraft dev King Tajin",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#1a1625",
+  "theme_color": "#1a1625",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+          "src": "favicon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+    },
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "documentation", "reference"],
+  "screenshots": []
+}

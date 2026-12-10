@@ -1,0 +1,75 @@
+KING-TAJIN PRIVACY POLICY
+
+Last updated: June 2026
+
+king-tajin.dev is operated by Roland Shikoski.
+
+For questions or data requests contact:
+  developer@king-tajin.dev
+  support@king-tajin.dev
+
+---
+
+LOCAL STORAGE
+
+Your preferences and settings are stored locally in your browser using
+localStorage. This data never leaves your device and is not accessible
+to us.
+
+---
+
+FEEDBACK
+
+When you submit feedback through the in-app feedback form, the following
+data is stored:
+
+  - The feedback message, category, and sentiment you provide
+  - Your email address, if you choose to provide one
+  - Your IP address and browser user agent
+  - The timestamp of submission
+
+This data is retained indefinitely and used only to review and respond to
+feedback. To request deletion of your data, contact us at the email
+addresses above.
+
+---
+
+ANALYTICS
+
+This site uses Cloudflare Web Analytics, which collects anonymous,
+aggregated traffic data. It does not use cookies, does not track you
+across sites, and does not collect any personal information. For more
+information see https://www.cloudflare.com/web-analytics/
+
+---
+
+COOKIES
+
+king-tajin.dev does not use cookies.
+
+---
+
+YOUR RIGHTS
+
+If you are located in the European Union or United Kingdom, you have the
+right to access, correct, or request deletion of any personal data we
+hold about you. To exercise these rights, contact us at the email
+addresses above.
+
+If you are located in California, you have rights under the California
+Consumer Privacy Act (CCPA). We do not sell your personal data.
+
+---
+
+CHANGES TO THIS POLICY
+
+If this policy changes, the updated version will be posted at this
+location with a revised date at the top.
+
+---
+
+CONTACT
+
+Roland Shikoski
+developer@king-tajin.dev
+support@king-tajin.dev
